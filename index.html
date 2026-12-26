@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live Weather Dashboard using Open-Meteo Geocoding and Forecast Fetch APIs — built by Karthik Sadhasivam.">
+  <title>SkyPulse Weather — Project 04 | karthik_intro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand">karthik_intro</span>
+      </div>
+      <span class="header-badge">Project 04 · SkyPulse Weather</span>
+    </div>
+  </header>
+
+  <main class="container app-shell">
+    <section class="search-panel" aria-labelledby="app-heading">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Open-Meteo Live Forecast</p>
+          <h1 id="app-heading">Weather Dashboard</h1>
+        </div>
+        <!-- Tiny Weather Companion Mascot -->
+        <div class="weather-buddy mood-idle" id="weather-buddy" aria-live="polite">
+          <svg class="buddy-svg" viewBox="0 0 80 86" width="52" height="56" role="img" aria-label="Weather companion character">
+            <g class="buddy-float">
+              <line x1="40" y1="18" x2="40" y2="9" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+              <circle class="buddy-orb" cx="40" cy="7.5" r="4" fill="#10b981"/>
+              <rect x="14" y="18" width="52" height="50" rx="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+              <rect x="21" y="27" width="38" height="25" rx="10" fill="#0f172a"/>
+              <!-- Idle / Cloudy -->
+              <g class="face face-idle">
+                <circle cx="32" cy="38" r="3.2" fill="#34d399"/>
+                <circle cx="48" cy="38" r="3.2" fill="#34d399"/>
+                <path d="M35 45 Q40 48.5 45 45" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Sunny (Cool shades) -->
+              <g class="face face-clear">
+                <rect x="25" y="34" width="13" height="8" rx="3" fill="#f59e0b"/>
+                <rect x="42" y="34" width="13" height="8" rx="3" fill="#f59e0b"/>
+                <line x1="38" y1="37" x2="42" y2="37" stroke="#f59e0b" stroke-width="2"/>
+                <path d="M34 46 Q40 50 46 46" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Rain / Storm -->
+              <g class="face face-rain">
+                <circle cx="32" cy="38" r="3.2" fill="#38bdf8"/>
+                <circle cx="48" cy="38" r="3.2" fill="#38bdf8"/>
+                <path d="M35 46 Q40 43.5 45 46" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Error -->
+              <g class="face face-error">
+                <circle cx="32" cy="38" r="3.4" fill="#f87171"/>
+                <circle cx="48" cy="38" r="2.2" fill="#f87171"/>
+                <circle cx="40" cy="46" r="2.6" fill="none" stroke="#f87171" stroke-width="2"/>
+              </g>
+              <rect x="26" y="68" width="10" height="6" rx="3" fill="#0f172a"/>
+              <rect x="44" y="68" width="10" height="6" rx="3" fill="#0f172a"/>
+            </g>
+          </svg>
+          <p class="buddy-note" id="buddy-note">Search any city to see live conditions!</p>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-form" novalidate>
+        <label class="sr-only" for="city-input">City name</label>
+        <input
+          id="city-input"
+          type="text"
+          placeholder="Enter city name (e.g. Chennai, Erode, Pune, Tokyo)..."
+          autocomplete="off"
+          maxlength="80"
+        >
+        <button type="submit" id="search-btn" class="btn btn-primary">Search Weather</button>
+      </form>
+
+      <div class="quick-cities" aria-label="Quick city shortcuts">
+        <span class="quick-label">Quick try:</span>
+        <button type="button" class="chip" data-city="Chennai">Chennai</button>
+        <button type="button" class="chip" data-city="Erode">Erode</button>
+        <button type="button" class="chip" data-city="Bengaluru">Bengaluru</button>
+        <button type="button" class="chip" data-city="Pune">Pune</button>
+        <button type="button" class="chip" data-city="London">London</button>
+      </div>
+
+      <p id="status" class="status-bar" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Current Weather Card (populated dynamically via JS) -->
+    <section id="current-section" class="current-card" hidden aria-labelledby="city-name"></section>
+
+    <!-- 5-Day Forecast Area (populated dynamically via JS) -->
+    <section id="forecast-section" class="forecast-section" hidden aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading">5-Day Forecast</h2>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Karthik Sadhasivam · Live data powered by Open-Meteo Free Weather &amp; Geocoding APIs.</p>
+    </div>
+  </footer>
+</body>
+</html>
